@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "sudoku",
+ "lang": "c",
+ "name": "c",
+ "date": "2026-11-22T11:11:49-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "binary": "cc"
+ },
+ "sources": {
+  "plb2/upstream/src/c/sudoku.c": "b2418d646a3593e17b18aa1276cfbb4d017ae327e23bc584eaa1eb4fee5a950b"
+ },
+ "command": "plb2/scripts/build.zsh; plb2/scripts/time.zsh (flags -O3 -fwrapv -flto)",
+ "suite_command": "plb2/reproduce.zsh",
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 1.1018894165000002,
+  "ci95_median": [
+   1.1010051455,
+   1.1025973125
+  ],
+  "mean": 1.1024695249,
+  "sd": 0.0026174441469106954,
+  "samples": [
+   1.1095425,
+   1.101278667,
+   1.10184875,
+   1.101454791,
+   1.1005555,
+   1.102521458,
+   1.100368875,
+   1.102152125,
+   1.1030425,
+   1.101930083
+  ]
+ },
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "provenance": "seeded from plb2/results at ad0c67396"
+}

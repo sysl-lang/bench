@@ -45,8 +45,10 @@ DNF=(regexredux:sysl-idiomatic "sysl.regex replace_all is quadratic (FINDINGS.md
      regexredux:sysl-idiomatic-dev "sysl.regex replace_all is quadratic (FINDINGS.md §9): not finished in hours at the timed size")
 export BENCH_DNF=${(j:,:)${(k)DNF}}
 
-# BENCH_PROGRAMS names a subset to build or verify (default: every program).
+# BENCH_PROGRAMS names a subset to build or verify (default: every program); BENCH_LANGS a subset of
+# the languages verified and timed by run.zsh.
 (( ${+BENCH_PROGRAMS} )) && PROGRAMS=(${=BENCH_PROGRAMS})
+(( ${+BENCH_LANGS} )) && LANGS=(${=BENCH_LANGS})
 
 # The fasta size whose output is the standard input of knucleotide, revcomp and regexredux.
 INPUT_N=10000000

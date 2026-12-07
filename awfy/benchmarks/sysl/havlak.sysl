@@ -232,7 +232,9 @@ struct HavlakLoopFinder
             // this is 'P' in Havlak's paper
             val node_pool: &Vector[&UnionFindNode] = vector()
 
-            self.nodes[w].bb match
+            // A reference of its own: step_d may write self.nodes, which holds the block.
+            val bb_w = self.nodes[w].bb
+            bb_w match
                 None -> ()
                 Some(node_w) ->
                     self.step_d(w, node_pool)

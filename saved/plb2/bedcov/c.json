@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "bedcov",
+ "lang": "c",
+ "name": "c",
+ "date": "2026-11-22T11:11:49-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "binary": "cc"
+ },
+ "sources": {
+  "plb2/upstream/src/c/bedcov.c": "b1adcc8eef9332c914515796951f1b40dd108e78c66583cbf31e03bdc734ec90"
+ },
+ "command": "plb2/scripts/build.zsh; plb2/scripts/time.zsh (flags -O3 -fwrapv -flto)",
+ "suite_command": "plb2/reproduce.zsh",
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.602464833,
+  "ci95_median": [
+   0.597306,
+   0.6270150840000001
+  ],
+  "mean": 0.6090574668000001,
+  "sd": 0.015116675613891987,
+  "samples": [
+   0.627440709,
+   0.606174375,
+   0.6270150840000001,
+   0.596786334,
+   0.598456,
+   0.596097375,
+   0.606878208,
+   0.635665292,
+   0.598755291,
+   0.597306
+  ]
+ },
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "provenance": "seeded from plb2/results at ad0c67396"
+}

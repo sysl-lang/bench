@@ -70,9 +70,10 @@ if (( failures > 0 )); then
 fi
 (( verify_only )) && exit 0
 
+# BENCH_RAW: keep hyperfine's JSON in that directory and write no report (scripts/saved.py).
 stamp=$(date +%Y-%m-%d)
-raw=$ROOT/results/.raw-$stamp
-rm -rf $raw
+raw=${BENCH_RAW:-$ROOT/results/.raw-$stamp}
+[[ -z $BENCH_RAW ]] && rm -rf $raw
 mkdir -p $raw results
 
 print "== timing"
@@ -95,4 +96,5 @@ for prog in $PROGRAMS; do
 done
 
 uptime > $raw/load-end.txt
+[[ -n $BENCH_RAW ]] && exit 0
 python3 -I scripts/report.py $raw $stamp && rm -rf $raw

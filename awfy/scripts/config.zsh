@@ -26,7 +26,10 @@ UPSTREAM_FILES=(
 LANGS=(${=LANGS})
 
 # Each benchmark's inner iterations: upstream rebench.conf, benchmark_suites.all.benchmarks.
-BENCHMARKS=(DeltaBlue Richards Json CD Havlak Bounce List Mandelbrot NBody Permute Queens Sieve Storage Towers)
+# BENCHMARKS in the environment (a space-separated string) names a subset, as LANGS does
+# (scripts/saved.py times one benchmark this way).
+(( ${+BENCHMARKS} )) || BENCHMARKS=(DeltaBlue Richards Json CD Havlak Bounce List Mandelbrot NBody Permute Queens Sieve Storage Towers)
+BENCHMARKS=(${=BENCHMARKS})
 typeset -A INNER
 INNER=(DeltaBlue 12000 Richards 100 Json 100 CD 250 Havlak 1500
        Bounce 1500 List 1500 Mandelbrot 500 NBody 250000 Permute 1000 Queens 1000 Sieve 3000
@@ -43,7 +46,8 @@ INVOCATIONS=${INVOCATIONS:-30}
 CLANG=${CLANG:-$(command -v clang)}
 CLANGXX=${CLANGXX:-${CLANG:h}/clang++}
 
-# The sysl compiler. SYSL_MIN is the first release the sources build with (`@no_fuse`).
+# The sysl compiler. SYSL_MIN is the first release the sources build with (`@no_fuse`). A compiler
+# with no library beside it (a development build) names its library/ tree in SYSL_DEV_LIB.
 SYSL=${SYSL:-$(command -v sysl)}
 SYSL_MIN=0.12.0
 

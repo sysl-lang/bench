@@ -108,9 +108,7 @@ struct IdentityDictionary[K: CustomHash, V]
 
     private transfer_entries(*self, old_storage: []Option[&Entry[K, V]])
         for i in 0..<old_storage.len
-            if old_storage[i] is Some(current)
-                old_storage[i] = None
-
+            if old_storage[i].take() is Some(current)
                 if current.next is None
                     self.buckets[usize(current.hash & int(old_storage.len - 1))] = Some(current)
                 else
