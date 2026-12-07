@@ -241,3 +241,27 @@ directory>` in the environment of both `build.zsh` and `run.zsh`, every program'
 `sysl-tuned-dev`, and the report adds a table of the two compilers side by side (`SYSL_DEV_COMMIT`
 names its commit in the toolchain list). Every sysl build sets `SYSL_NO_CACHE=1`, so neither
 compiler replays a cached build.
+
+## Saved results
+
+No full runs: one task is timed in one language and the result is kept in
+`saved/<suite>/<task>/<lang>.json` (suites `bg` for `programs/`, `awfy`, `plb2`). An entry holds every
+sample, its median with a 95% bootstrap interval, the run's shape (runs, or invocations × iterations),
+the toolchain's version (and a sysl binary's SHA-256), the SHA-256 of every source file of the program,
+the machine model and macOS version, the date and the command. It is re-timed only when it goes stale:
+when that toolchain, that source, the machine or the OS changed. Published tables are put together from
+saved entries.
+
+```
+caffeinate -dimsu marshal run --exclusive --quiet-load auto --deadline 30m --dir <repo> --label "saved awfy Richards sysl" -- python3 -I scripts/saved.py time awfy Richards sysl
+caffeinate -dimsu marshal run --exclusive --quiet-load auto --deadline 30m --dir <repo> --label "saved bg nbody cpp" -- python3 -I scripts/saved.py time bg nbody cpp
+python3 -I scripts/saved.py stale
+python3 -I scripts/saved.py show awfy
+```
+
+`time` builds, verifies and times through each suite's own scripts (`scripts/build.zsh` and `run.zsh`
+with `BENCH_PROGRAMS`/`BENCH_LANGS`/`BENCH_RAW`; `awfy/scripts/build.zsh` and `run.zsh` with
+`LANGS`/`BENCHMARKS`; `plb2/scripts/build.zsh`, `verify.py` and `time.zsh`). `SYSL_DEV` and
+`SYSL_DEV_LIB` time a development compiler in place of the one on `PATH`; `--name` saves it under
+another name. `seed-awfy` and `seed-plb2` take entries from a committed published run, and refuse any
+whose sources, toolchain, machine or OS differ from today's.
