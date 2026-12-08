@@ -1,0 +1,49 @@
+{
+ "suite": "plb2",
+ "task": "nqueen",
+ "lang": "sysl",
+ "name": "sysl-0.18.1",
+ "date": "2026-12-07T19:26:48-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "sysl 0.18.0",
+  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1",
+  "binary_sha256": "2eabbe81612f2548164b18cabee4667cdd8228552b21aa961981b59fc5409a08"
+ },
+ "sources": {
+  "plb2/written/sysl/nqueen.sysl": "25a49f562f26810e23eecbbdee7ce0b92e9ede9863c8260c077eef3fa68c5834"
+ },
+ "command": "scripts/saved.py time plb2 nqueen sysl --name sysl-0.18.1",
+ "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl-pp2/library BENCH_PROGRAMS=nqueen BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 1.918425021,
+  "ci95_median": [
+   1.9053679585,
+   1.9272879995
+  ],
+  "mean": 1.9159917832,
+  "sd": 0.016497563708149112,
+  "samples": [
+   1.920505,
+   1.921233541,
+   1.945580375,
+   1.916345042,
+   1.894390875,
+   1.908185083,
+   1.921501959,
+   1.891746791,
+   1.907086708,
+   1.933342458
+  ]
+ },
+ "provenance": "timed"
+}

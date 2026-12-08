@@ -1,0 +1,49 @@
+{
+ "suite": "plb2",
+ "task": "matmul",
+ "lang": "sysl",
+ "name": "sysl-0.18.1",
+ "date": "2026-12-07T19:27:19-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "sysl 0.18.0",
+  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1",
+  "binary_sha256": "2eabbe81612f2548164b18cabee4667cdd8228552b21aa961981b59fc5409a08"
+ },
+ "sources": {
+  "plb2/written/sysl/matmul.sysl": "ca977279148745f3f5b6fb3d6382f80a14ae480c54cfe42f8e2ab8860385a195"
+ },
+ "command": "scripts/saved.py time plb2 matmul sysl --name sysl-0.18.1",
+ "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl-pp2/library BENCH_PROGRAMS=matmul BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.3845597085,
+  "ci95_median": [
+   0.3834865,
+   0.386478333
+  ],
+  "mean": 0.3849705581,
+  "sd": 0.0018621662566469571,
+  "samples": [
+   0.38847975,
+   0.38291729100000005,
+   0.383756458,
+   0.385765208,
+   0.383017541,
+   0.3834865,
+   0.38719145800000004,
+   0.384936292,
+   0.385971958,
+   0.384183125
+  ]
+ },
+ "provenance": "timed"
+}

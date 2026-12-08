@@ -1,0 +1,49 @@
+{
+ "suite": "plb2",
+ "task": "bedcov",
+ "lang": "sysl",
+ "name": "sysl",
+ "date": "2026-12-07T19:28:12-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "sysl 0.18.0",
+  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1",
+  "binary_sha256": "2eabbe81612f2548164b18cabee4667cdd8228552b21aa961981b59fc5409a08"
+ },
+ "sources": {
+  "plb2/written/sysl/bedcov.sysl": "742a84cb5e59dd0344931adae1152fe267458d3804e04f9fefc23fae12da3c72"
+ },
+ "command": "scripts/saved.py time plb2 bedcov sysl --name sysl",
+ "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl-pp2/library BENCH_PROGRAMS=bedcov BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.626310667,
+  "ci95_median": [
+   0.6233972710000001,
+   0.631865146
+  ],
+  "mean": 0.6268900001000001,
+  "sd": 0.0050433183407300715,
+  "samples": [
+   0.6248857090000001,
+   0.623663917,
+   0.63180925,
+   0.6177974580000001,
+   0.632389042,
+   0.6226334170000001,
+   0.632483208,
+   0.627735625,
+   0.6241611250000001,
+   0.6313412500000001
+  ]
+ },
+ "provenance": "timed"
+}
