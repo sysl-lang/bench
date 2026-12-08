@@ -3,21 +3,21 @@
  "task": "nqueen",
  "lang": "sysl",
  "name": "sysl",
- "date": "2026-12-07T19:27:13-05:00",
+ "date": "2026-12-08T05:13:59-05:00",
  "machine": {
   "model": "Mac17,8",
   "os": "27.0.1 (26A434)"
  },
  "toolchain": {
-  "version": "sysl 0.18.0",
-  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1",
-  "binary_sha256": "2eabbe81612f2548164b18cabee4667cdd8228552b21aa961981b59fc5409a08"
+  "version": "sysl 0.18.1",
+  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1",
+  "binary_sha256": "7cb40ce043e11d26cc29887b441cd06fcb669aaad8a8107d9495c4c0b9f102a7"
  },
  "sources": {
   "plb2/written/sysl/nqueen.sysl": "25a49f562f26810e23eecbbdee7ce0b92e9ede9863c8260c077eef3fa68c5834"
  },
  "command": "scripts/saved.py time plb2 nqueen sysl --name sysl",
- "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl-pp2/library BENCH_PROGRAMS=nqueen BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl/library BENCH_PROGRAMS=nqueen BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
  "shape": {
   "runs": 10,
   "warmup": 1
@@ -25,24 +25,24 @@
  "result": {
   "unit": "s",
   "n": 10,
-  "median": 1.9114913750000002,
+  "median": 1.9159931250000002,
   "ci95_median": [
-   1.9042333340000002,
-   1.9357405205
+   1.895408083,
+   1.9357387080000001
   ],
-  "mean": 1.9179387084000001,
-  "sd": 0.017738327877283678,
+  "mean": 1.9167669334000002,
+  "sd": 0.025740867974807766,
   "samples": [
-   1.9298863750000002,
-   1.892217167,
-   1.9322685000000002,
-   1.9101273330000001,
-   1.908666709,
-   1.912855417,
-   1.903349458,
-   1.941594666,
-   1.9042333340000002,
-   1.9441881250000002
+   1.890713667,
+   1.882561458,
+   1.9095080000000002,
+   1.895408083,
+   1.9224782500000002,
+   1.9357387080000001,
+   1.928488834,
+   1.936247167,
+   1.9660650830000002,
+   1.900460084
   ]
  },
  "provenance": "timed"

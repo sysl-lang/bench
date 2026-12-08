@@ -3,21 +3,21 @@
  "task": "matmul",
  "lang": "sysl",
  "name": "sysl",
- "date": "2026-12-07T19:27:25-05:00",
+ "date": "2026-12-08T05:14:12-05:00",
  "machine": {
   "model": "Mac17,8",
   "os": "27.0.1 (26A434)"
  },
  "toolchain": {
-  "version": "sysl 0.18.0",
-  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1",
-  "binary_sha256": "2eabbe81612f2548164b18cabee4667cdd8228552b21aa961981b59fc5409a08"
+  "version": "sysl 0.18.1",
+  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1",
+  "binary_sha256": "7cb40ce043e11d26cc29887b441cd06fcb669aaad8a8107d9495c4c0b9f102a7"
  },
  "sources": {
   "plb2/written/sysl/matmul.sysl": "ca977279148745f3f5b6fb3d6382f80a14ae480c54cfe42f8e2ab8860385a195"
  },
  "command": "scripts/saved.py time plb2 matmul sysl --name sysl",
- "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl-pp2/library BENCH_PROGRAMS=matmul BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl/library BENCH_PROGRAMS=matmul BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
  "shape": {
   "runs": 10,
   "warmup": 1
@@ -25,24 +25,24 @@
  "result": {
   "unit": "s",
   "n": 10,
-  "median": 0.3849408335,
+  "median": 0.3874551875,
   "ci95_median": [
-   0.383793792,
-   0.386494292
+   0.38644441700000004,
+   0.39003654200000004
   ],
-  "mean": 0.3852101001,
-  "sd": 0.001746291370903512,
+  "mean": 0.38800695420000003,
+  "sd": 0.0018212409466245138,
   "samples": [
-   0.38517012500000003,
-   0.383793792,
-   0.385009625,
-   0.388238584,
-   0.383757791,
-   0.38412212500000004,
-   0.388116542,
-   0.38320787500000003,
-   0.3858125,
-   0.384872042
+   0.387928208,
+   0.38644441700000004,
+   0.39057779200000003,
+   0.387572375,
+   0.38639304100000005,
+   0.39090745800000004,
+   0.387338,
+   0.39003654200000004,
+   0.3866425,
+   0.386229209
   ]
  },
  "provenance": "timed"

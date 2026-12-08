@@ -3,21 +3,21 @@
  "task": "bedcov",
  "lang": "sysl",
  "name": "sysl-0.18.1",
- "date": "2026-12-07T19:28:03-05:00",
+ "date": "2026-12-08T05:14:50-05:00",
  "machine": {
   "model": "Mac17,8",
   "os": "27.0.1 (26A434)"
  },
  "toolchain": {
-  "version": "sysl 0.18.0",
-  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1",
-  "binary_sha256": "2eabbe81612f2548164b18cabee4667cdd8228552b21aa961981b59fc5409a08"
+  "version": "sysl 0.18.1",
+  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1",
+  "binary_sha256": "7cb40ce043e11d26cc29887b441cd06fcb669aaad8a8107d9495c4c0b9f102a7"
  },
  "sources": {
   "plb2/written/sysl/bedcov.sysl": "742a84cb5e59dd0344931adae1152fe267458d3804e04f9fefc23fae12da3c72"
  },
  "command": "scripts/saved.py time plb2 bedcov sysl --name sysl-0.18.1",
- "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl-pp2/library BENCH_PROGRAMS=bedcov BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl/library BENCH_PROGRAMS=bedcov BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
  "shape": {
   "runs": 10,
   "warmup": 1
@@ -25,24 +25,24 @@
  "result": {
   "unit": "s",
   "n": 10,
-  "median": 0.6337026875,
+  "median": 0.6214790210000001,
   "ci95_median": [
-   0.6249278335000001,
-   0.6383034585
+   0.616376875,
+   0.6283330415
   ],
-  "mean": 0.6353476251000001,
-  "sd": 0.01519883592136071,
+  "mean": 0.6206886209,
+  "sd": 0.013322656085620947,
   "samples": [
-   0.633850125,
-   0.6283087500000001,
-   0.6740995830000001,
-   0.63820725,
-   0.63355525,
-   0.639182208,
-   0.619711417,
-   0.637424709,
-   0.627590042,
-   0.6215469170000001
+   0.5897667090000001,
+   0.627582875,
+   0.617422792,
+   0.6265597500000001,
+   0.615838917,
+   0.640831667,
+   0.62553525,
+   0.616914833,
+   0.6290832080000001,
+   0.6173502080000001
   ]
  },
  "provenance": "timed"

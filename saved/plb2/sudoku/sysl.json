@@ -3,21 +3,21 @@
  "task": "sudoku",
  "lang": "sysl",
  "name": "sysl",
- "date": "2026-12-07T19:27:54-05:00",
+ "date": "2026-12-08T05:14:41-05:00",
  "machine": {
   "model": "Mac17,8",
   "os": "27.0.1 (26A434)"
  },
  "toolchain": {
-  "version": "sysl 0.18.0",
-  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1",
-  "binary_sha256": "2eabbe81612f2548164b18cabee4667cdd8228552b21aa961981b59fc5409a08"
+  "version": "sysl 0.18.1",
+  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1",
+  "binary_sha256": "7cb40ce043e11d26cc29887b441cd06fcb669aaad8a8107d9495c4c0b9f102a7"
  },
  "sources": {
   "plb2/written/sysl/sudoku.sysl": "ba16711d87cab44d5e5fbd6754e00020c3fe358dd9c1af34fbe56712ebe4e1ce"
  },
  "command": "scripts/saved.py time plb2 sudoku sysl --name sysl",
- "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/pp2/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl-pp2/library BENCH_PROGRAMS=sudoku BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl/library BENCH_PROGRAMS=sudoku BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
  "shape": {
   "runs": 10,
   "warmup": 1
@@ -25,24 +25,24 @@
  "result": {
   "unit": "s",
   "n": 10,
-  "median": 1.1025739795,
+  "median": 1.1022896875,
   "ci95_median": [
-   1.1004708545000002,
-   1.1048788125
+   1.09968475,
+   1.108984542
   ],
-  "mean": 1.1027147542,
-  "sd": 0.0034740213122383297,
+  "mean": 1.1033895084,
+  "sd": 0.004740017564327329,
   "samples": [
-   1.1012841660000001,
-   1.109109875,
-   1.102881292,
-   1.103927833,
-   1.0993590420000001,
-   1.096880042,
-   1.106876333,
-   1.102266667,
-   1.102979625,
-   1.101582667
+   1.0974095,
+   1.109375625,
+   1.10152625,
+   1.103053125,
+   1.103302375,
+   1.100290209,
+   1.108984542,
+   1.110891917,
+   1.099376791,
+   1.09968475
   ]
  },
  "provenance": "timed"
