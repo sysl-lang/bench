@@ -263,5 +263,10 @@ python3 -I scripts/saved.py show awfy
 with `BENCH_PROGRAMS`/`BENCH_LANGS`/`BENCH_RAW`; `awfy/scripts/build.zsh` and `run.zsh` with
 `LANGS`/`BENCHMARKS`; `plb2/scripts/build.zsh`, `verify.py` and `time.zsh`). `SYSL_DEV` and
 `SYSL_DEV_LIB` time a development compiler in place of the one on `PATH`; `--name` saves it under
-another name. `seed-awfy` and `seed-plb2` take entries from a committed published run, and refuse any
+another name. An awfy sysl entry is timed over 16 relinks (`-Wl,-random_uuid`, the same code at a new
+LC_UUID) of three invocations each, interleaved, because the linker's placement of identical code moves
+a sysl binary's speed by several percent (Richards' sixteen relinks span 35%). Its `result.relinks` holds
+the 16 medians, their mean (the figure to quote), standard deviation and spread; an entry without one
+is `"link": "single-link"` and carries one link's layout noise. `--relinks 0` times one build, and
+`python3 -I scripts/saved.py selftest` checks the arithmetic. `seed-awfy` and `seed-plb2` take entries from a committed published run, and refuse any
 whose sources, toolchain, machine or OS differ from today's.

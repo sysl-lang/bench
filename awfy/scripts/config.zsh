@@ -79,9 +79,10 @@ C_OPT=${C_OPT:-$CPP_OPT}
 CARGO=${CARGO:-$(command -v cargo)}
 RUSTFLAGS_AWFY='-C target-cpu=native'
 
+# HARNESS_SYSL names a sysl harness other than build/harness-sysl (scripts/saved.py times several relinks).
 harness_of() {  # <lang>
   case $1 in
-    sysl) print -r -- $BUILD/harness-sysl ;;
+    sysl) print -r -- ${HARNESS_SYSL:-$BUILD/harness-sysl} ;;
     cpp)  print -r -- $UPSTREAM_DIR/benchmarks/C++/harness ;;
     zig)  print -r -- $BUILD/harness-zig ;;
     c)    print -r -- $BUILD/harness-c ;;
