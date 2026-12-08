@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "nqueen",
+ "lang": "d",
+ "name": "d",
+ "date": "2026-12-07T19:16:02-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "LDC - the LLVM D compiler (1.43.0):",
+  "binary": "ldc2"
+ },
+ "sources": {
+  "plb2/upstream/src/d/nqueen.d": "97f55f494e6a77a08c447d0592c40f18d8c93fd2c358916d274e575be56cf320"
+ },
+ "command": "scripts/saved.py time plb2 nqueen d --name d",
+ "suite_command": "BENCH_PROGRAMS=nqueen BENCH_LANGS=d /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 1.7902610415,
+  "ci95_median": [
+   1.783730625,
+   1.793765
+  ],
+  "mean": 1.7892958,
+  "sd": 0.00788791671874643,
+  "samples": [
+   1.7910895,
+   1.776242167,
+   1.7885005,
+   1.793765,
+   1.791808209,
+   1.804340833,
+   1.793798416,
+   1.783730625,
+   1.789432583,
+   1.7802501670000002
+  ]
+ },
+ "provenance": "timed"
+}

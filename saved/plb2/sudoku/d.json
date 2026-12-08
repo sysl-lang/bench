@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "sudoku",
+ "lang": "d",
+ "name": "d",
+ "date": "2026-12-07T19:16:21-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "LDC - the LLVM D compiler (1.43.0):",
+  "binary": "ldc2"
+ },
+ "sources": {
+  "plb2/upstream/src/d/sudoku.d": "0c2bcb273831a5d23662a81cebc232a1e338a873104103910cd6b5d01345adbd"
+ },
+ "command": "scripts/saved.py time plb2 sudoku d --name d",
+ "suite_command": "BENCH_PROGRAMS=sudoku BENCH_LANGS=d /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 1.0887378540000001,
+  "ci95_median": [
+   1.088328333,
+   1.090684708
+  ],
+  "mean": 1.0898857083,
+  "sd": 0.002444119451604205,
+  "samples": [
+   1.088434709,
+   1.088827,
+   1.088140625,
+   1.088258625,
+   1.095673917,
+   1.089613625,
+   1.088328333,
+   1.088648708,
+   1.092542416,
+   1.090389125
+  ]
+ },
+ "provenance": "timed"
+}

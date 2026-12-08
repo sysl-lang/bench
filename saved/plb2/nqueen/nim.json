@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "nqueen",
+ "lang": "nim",
+ "name": "nim",
+ "date": "2026-12-07T19:15:11-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Nim Compiler Version 2.4.2 [MacOSX: arm64]",
+  "binary": "nim"
+ },
+ "sources": {
+  "plb2/upstream/src/nim/nqueen.nim": "0d3aadcf98be20af4f7b5de96dcb21fb7320b4533e298a8a8509db58339cb0b0"
+ },
+ "command": "scripts/saved.py time plb2 nqueen nim --name nim",
+ "suite_command": "BENCH_PROGRAMS=nqueen BENCH_LANGS=nim /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 1.747938312,
+  "ci95_median": [
+   1.7390197920000001,
+   1.766865125
+  ],
+  "mean": 1.7521945789,
+  "sd": 0.01600689747631937,
+  "samples": [
+   1.76154425,
+   1.747441666,
+   1.773489708,
+   1.774318083,
+   1.766865125,
+   1.748434958,
+   1.746155541,
+   1.7358811250000001,
+   1.728795541,
+   1.7390197920000001
+  ]
+ },
+ "provenance": "timed"
+}

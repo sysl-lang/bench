@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "sudoku",
+ "lang": "nim",
+ "name": "nim",
+ "date": "2026-12-07T19:15:31-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Nim Compiler Version 2.4.2 [MacOSX: arm64]",
+  "binary": "nim"
+ },
+ "sources": {
+  "plb2/upstream/src/nim/sudoku.nim": "1454eeae5a1c5fc3f0fbd093e129c80fd4526f115f83b87933b752ff399cbbd2"
+ },
+ "command": "scripts/saved.py time plb2 sudoku nim --name nim",
+ "suite_command": "BENCH_PROGRAMS=sudoku BENCH_LANGS=nim /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 1.0949450415,
+  "ci95_median": [
+   1.09102775,
+   1.0988998745
+  ],
+  "mean": 1.0948700124,
+  "sd": 0.004221423828716074,
+  "samples": [
+   1.097678541,
+   1.093522458,
+   1.09102775,
+   1.09106025,
+   1.090588208,
+   1.098524375,
+   1.100121208,
+   1.10037725,
+   1.089432459,
+   1.096367625
+  ]
+ },
+ "provenance": "timed"
+}

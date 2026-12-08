@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "matmul",
+ "lang": "swift",
+ "name": "swift",
+ "date": "2026-12-07T19:14:24-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+  "binary": "swiftc"
+ },
+ "sources": {
+  "plb2/upstream/src/swift/matmul.swift": "fda2d241b218ffcceb7b394fd57466f45913cc6827cd01f8969b9db934dd4ef7"
+ },
+ "command": "scripts/saved.py time plb2 matmul swift --name swift",
+ "suite_command": "BENCH_PROGRAMS=matmul BENCH_LANGS=swift /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.39451552050000005,
+  "ci95_median": [
+   0.39379972900000004,
+   0.39556958350000004
+  ],
+  "mean": 0.39503682910000004,
+  "sd": 0.0024648894381141522,
+  "samples": [
+   0.4011555,
+   0.395430708,
+   0.39444720800000005,
+   0.394309583,
+   0.39190137500000005,
+   0.394248667,
+   0.394722667,
+   0.3964165,
+   0.39458383300000005,
+   0.39315225000000004
+  ]
+ },
+ "provenance": "timed"
+}

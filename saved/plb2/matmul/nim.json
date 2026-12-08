@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "matmul",
+ "lang": "nim",
+ "name": "nim",
+ "date": "2026-12-07T19:15:16-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Nim Compiler Version 2.4.2 [MacOSX: arm64]",
+  "binary": "nim"
+ },
+ "sources": {
+  "plb2/upstream/src/nim/matmul.nim": "603f96e9e6be355b573659b855ea474f7ceaac4c210e6fa69b8369e0d29225ea"
+ },
+ "command": "scripts/saved.py time plb2 matmul nim --name nim",
+ "suite_command": "BENCH_PROGRAMS=matmul BENCH_LANGS=nim /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.3892916255,
+  "ci95_median": [
+   0.38657487500000004,
+   0.39096152100000003
+  ],
+  "mean": 0.3889628251,
+  "sd": 0.0026414881733047247,
+  "samples": [
+   0.384897833,
+   0.38657487500000004,
+   0.388890542,
+   0.389905875,
+   0.389692709,
+   0.38762754200000005,
+   0.39356941700000003,
+   0.392017167,
+   0.38653420800000005,
+   0.389918083
+  ]
+ },
+ "provenance": "timed"
+}

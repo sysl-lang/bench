@@ -159,6 +159,8 @@ def write(entry):
 
 
 def run(argv, env):
+    if argv[0].endswith(".zsh") and not os.access(argv[0], os.X_OK):
+        argv = ["zsh"] + argv
     print("+ " + " ".join(shlex.quote(a) for a in argv), flush=True)
     r = subprocess.run(argv, env=env)
     if r.returncode:

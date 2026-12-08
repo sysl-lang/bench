@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "matmul",
+ "lang": "d",
+ "name": "d",
+ "date": "2026-12-07T19:16:07-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "LDC - the LLVM D compiler (1.43.0):",
+  "binary": "ldc2"
+ },
+ "sources": {
+  "plb2/upstream/src/d/matmul.d": "bde24e11879d09ccb20de759d77169de16e69dc493c6757be258013e4adf0589"
+ },
+ "command": "scripts/saved.py time plb2 matmul d --name d",
+ "suite_command": "BENCH_PROGRAMS=matmul BENCH_LANGS=d /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.3933918545,
+  "ci95_median": [
+   0.39124025,
+   0.39503975
+  ],
+  "mean": 0.39330675000000004,
+  "sd": 0.001970089813388719,
+  "samples": [
+   0.39054333300000005,
+   0.39414387500000003,
+   0.392689709,
+   0.392405583,
+   0.396226917,
+   0.394094,
+   0.39546075,
+   0.391223333,
+   0.39124025,
+   0.39503975
+  ]
+ },
+ "provenance": "timed"
+}

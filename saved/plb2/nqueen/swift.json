@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "nqueen",
+ "lang": "swift",
+ "name": "swift",
+ "date": "2026-12-07T19:14:18-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+  "binary": "swiftc"
+ },
+ "sources": {
+  "plb2/upstream/src/swift/nqueen.swift": "45ca3224eaa38eb4fc1134b8ebe794dd6ddb3f23f8e29c0b63417478aef1226d"
+ },
+ "command": "scripts/saved.py time plb2 nqueen swift --name swift",
+ "suite_command": "BENCH_PROGRAMS=nqueen BENCH_LANGS=swift /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 2.0515595215,
+  "ci95_median": [
+   2.0325726455,
+   2.065708875
+  ],
+  "mean": 2.0483590001,
+  "sd": 0.01905736219885127,
+  "samples": [
+   2.060561833,
+   2.036392917,
+   2.044026,
+   2.049160334,
+   2.065708875,
+   2.021119291,
+   2.053958709,
+   2.068077167,
+   2.0689415,
+   2.015643375
+  ]
+ },
+ "provenance": "timed"
+}

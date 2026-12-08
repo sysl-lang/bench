@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "bedcov",
+ "lang": "nim",
+ "name": "nim",
+ "date": "2026-12-07T19:15:40-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Nim Compiler Version 2.4.2 [MacOSX: arm64]",
+  "binary": "nim"
+ },
+ "sources": {
+  "plb2/upstream/src/nim/bedcov.nim": "b99ea688ed85dd8ec309ee4241365935f24eb29e245a4273cb35cd11440b44b9"
+ },
+ "command": "scripts/saved.py time plb2 bedcov nim --name nim",
+ "suite_command": "BENCH_PROGRAMS=bedcov BENCH_LANGS=nim /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.689451354,
+  "ci95_median": [
+   0.6778350000000001,
+   0.69279725
+  ],
+  "mean": 0.685358079,
+  "sd": 0.011545275390386333,
+  "samples": [
+   0.69279725,
+   0.695874791,
+   0.697515667,
+   0.6778350000000001,
+   0.6893281250000001,
+   0.689601125,
+   0.662844666,
+   0.6692892500000001,
+   0.6895745830000001,
+   0.688920333
+  ]
+ },
+ "provenance": "timed"
+}

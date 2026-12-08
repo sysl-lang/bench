@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "bedcov",
+ "lang": "swift",
+ "name": "swift",
+ "date": "2026-12-07T19:14:49-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+  "binary": "swiftc"
+ },
+ "sources": {
+  "plb2/upstream/src/swift/bedcov.swift": "22163c8275220457f208e51a3937b316408df0a7699c765b1210d265493bdf78"
+ },
+ "command": "scripts/saved.py time plb2 bedcov swift --name swift",
+ "suite_command": "BENCH_PROGRAMS=bedcov BENCH_LANGS=swift /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.7961189375000001,
+  "ci95_median": [
+   0.7916773335,
+   0.8003154785000001
+  ],
+  "mean": 0.7960154457,
+  "sd": 0.006284654985892793,
+  "samples": [
+   0.797987458,
+   0.7975806660000001,
+   0.803050291,
+   0.784500333,
+   0.805802125,
+   0.7996907080000001,
+   0.794657209,
+   0.7892172500000001,
+   0.7941374170000001,
+   0.7935310000000001
+  ]
+ },
+ "provenance": "timed"
+}

@@ -1,0 +1,48 @@
+{
+ "suite": "plb2",
+ "task": "bedcov",
+ "lang": "d",
+ "name": "d",
+ "date": "2026-12-07T19:16:30-05:00",
+ "machine": {
+  "model": "Mac17,8",
+  "os": "27.0.1 (26A434)"
+ },
+ "toolchain": {
+  "version": "LDC - the LLVM D compiler (1.43.0):",
+  "binary": "ldc2"
+ },
+ "sources": {
+  "plb2/upstream/src/d/bedcov.d": "d47d735d51a9143f84639567f5bc6acfad8dff40b2c57af0b36916e68e8477fe"
+ },
+ "command": "scripts/saved.py time plb2 bedcov d --name d",
+ "suite_command": "BENCH_PROGRAMS=bedcov BENCH_LANGS=d /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "shape": {
+  "runs": 10,
+  "warmup": 1
+ },
+ "result": {
+  "unit": "s",
+  "n": 10,
+  "median": 0.6572459375,
+  "ci95_median": [
+   0.648527396,
+   0.669689583
+  ],
+  "mean": 0.662632475,
+  "sd": 0.021418272947918784,
+  "samples": [
+   0.65288175,
+   0.639899458,
+   0.6549936670000001,
+   0.659498208,
+   0.670923625,
+   0.6429482080000001,
+   0.716140583,
+   0.654106584,
+   0.6652430840000001,
+   0.669689583
+  ]
+ },
+ "provenance": "timed"
+}
