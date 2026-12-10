@@ -119,8 +119,8 @@ struct NBody
         if inner_iterations == 250000 then return result == -0.1690859889909308
         if inner_iterations == 1 then return result == -0.16907495402506745
 
-        print(f"No verification result for $inner_iterations found")
-        print(f"Result is: $result")
+        println(f"No verification result for $inner_iterations found")
+        println(f"Result is: $result")
         false
 end NBody
 

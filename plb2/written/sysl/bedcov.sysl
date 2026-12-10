@@ -244,4 +244,4 @@ main(args: []string)
         cov += cov_en - cov_st
         tot_cov += cov
 
-    print(tot_cov)
+    println(tot_cov)

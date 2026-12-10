@@ -432,8 +432,8 @@ struct Havlak
         if inner_iterations == 15 then return r.0 == 1647 && r.1 == 5213
         if inner_iterations == 1 then return r.0 == 1605 && r.1 == 5213
 
-        print(f"No verification result for $inner_iterations found")
-        print(f"Result is: ${r.0}, ${r.1}")
+        println(f"No verification result for $inner_iterations found")
+        println(f"Result is: ${r.0}, ${r.1}")
         false
 end Havlak
 

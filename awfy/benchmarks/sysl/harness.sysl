@@ -3,12 +3,12 @@
 import sysl.text.parse_int
 
 print_usage()
-    print("./harness benchmark [num-iterations [inner-iter]]")
-    print("")
-    print("  benchmark      - benchmark class name")
-    print("  num-iterations - number of times to execute benchmark, default: 1")
-    print("  inner-iter     - number of times the benchmark is executed in an inner loop,")
-    print("                   which is measured in total, default: 1")
+    println("./harness benchmark [num-iterations [inner-iter]]")
+    println("")
+    println("  benchmark      - benchmark class name")
+    println("  num-iterations - number of times to execute benchmark, default: 1")
+    println("  inner-iter     - number of times the benchmark is executed in an inner loop,")
+    println("                   which is measured in total, default: 1")
 
 main(args: []string)
     if args.len < 2

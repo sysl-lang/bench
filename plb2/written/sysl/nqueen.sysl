@@ -44,4 +44,4 @@ main(args: []string)
 
     if n > NQ_MAX || n <= 0 then panic("n must be in 1..31")
 
-    print(nq_solve(n))
+    println(nq_solve(n))

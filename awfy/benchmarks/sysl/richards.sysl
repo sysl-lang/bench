@@ -316,10 +316,10 @@ struct Scheduler
         self.layout -= 1
 
         if self.layout <= 0
-            print("")
+            println("")
             self.layout = 50
 
-        print(id)
+        println(id)
 
     mark_waiting(&self) -> Option[&TaskControlBlock]
         val current = self.current_task.unwrap()

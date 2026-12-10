@@ -10,7 +10,7 @@ struct Run
     total: long
 
     run_benchmark(*self)
-        print(f"Starting ${self.name} benchmark ...")
+        println(f"Starting ${self.name} benchmark ...")
 
         self.name match
             "Bounce" -> self.do_runs(Bounce())
@@ -32,9 +32,9 @@ struct Run
                 exit(1)
 
         self.report_benchmark()
-        print("")
+        println("")
 
-    print_total(*self) = print(f"Total Runtime: ${self.total}us")
+    print_total(*self) = println(f"Total Runtime: ${self.total}us")
 
     private do_runs[B: Benchmark](*self, bench: B)
         var b = bench
@@ -44,7 +44,7 @@ struct Run
         val start_time = monotonic()
 
         if !bench.inner_benchmark_loop(self.inner_iterations)
-            print("Benchmark failed with incorrect result")
+            println("Benchmark failed with incorrect result")
             exit(1)
 
         val run_time = whole_micros(monotonic() - start_time)
@@ -53,7 +53,7 @@ struct Run
         self.total += run_time
 
     private report_benchmark(*self)
-        print(f"${self.name}: iterations=${self.num_iterations} average: ${self.total / self.num_iterations}us total: ${self.total}us")
+        println(f"${self.name}: iterations=${self.num_iterations} average: ${self.total / self.num_iterations}us total: ${self.total}us")
 
-    private print_result(*self, run_time: long) = print(f"${self.name}: iterations=1 runtime: ${run_time}us")
+    private print_result(*self, run_time: long) = println(f"${self.name}: iterations=1 runtime: ${run_time}us")
 end Run

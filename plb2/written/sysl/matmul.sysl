@@ -36,4 +36,4 @@ main(args: []string)
     val c = mat_mul(n, a, b)
     val h = n >> 1
 
-    print(f"${c[h * n + h]}%f")
+    println(f"${c[h * n + h]}%f")

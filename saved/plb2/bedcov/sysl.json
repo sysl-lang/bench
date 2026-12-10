@@ -3,21 +3,21 @@
  "task": "bedcov",
  "lang": "sysl",
  "name": "sysl",
- "date": "2026-12-08T05:14:59-05:00",
+ "date": "2026-12-10T18:02:45-05:00",
  "machine": {
   "model": "Mac17,8",
   "os": "27.0.1 (26A434)"
  },
  "toolchain": {
-  "version": "sysl 0.18.1",
-  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1",
-  "binary_sha256": "7cb40ce043e11d26cc29887b441cd06fcb669aaad8a8107d9495c4c0b9f102a7"
+  "version": "sysl 0.19.0",
+  "binary": "/opt/homebrew/bin/sysl",
+  "binary_sha256": "50f75046006c03fb00d2fe5714c402981cc817abb0a5fcd725b80fb2b8d50c76"
  },
  "sources": {
-  "plb2/written/sysl/bedcov.sysl": "742a84cb5e59dd0344931adae1152fe267458d3804e04f9fefc23fae12da3c72"
+  "plb2/written/sysl/bedcov.sysl": "a4324e9e4b60542f9737a615aab616f5ff9f802d319088eb9923478828834ed5"
  },
  "command": "scripts/saved.py time plb2 bedcov sysl --name sysl",
- "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl/library BENCH_PROGRAMS=bedcov BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "suite_command": "BENCH_PROGRAMS=bedcov BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pb2/plb2/scripts/time.zsh",
  "shape": {
   "runs": 10,
   "warmup": 1
@@ -25,25 +25,26 @@
  "result": {
   "unit": "s",
   "n": 10,
-  "median": 0.6243356040000001,
+  "median": 0.629691729,
   "ci95_median": [
-   0.620966854,
-   0.6296437920000001
+   0.6185747500000001,
+   0.64323925
   ],
-  "mean": 0.6245263333000001,
-  "sd": 0.007278909959694927,
+  "mean": 0.6321492916,
+  "sd": 0.012849041530096292,
   "samples": [
-   0.626794292,
-   0.623735875,
-   0.6229798750000001,
-   0.624935333,
-   0.623198958,
-   0.6303115410000001,
-   0.635974667,
-   0.60895425,
-   0.6296437920000001,
-   0.61873475
+   0.617441625,
+   0.64323925,
+   0.6434285000000001,
+   0.6175285420000001,
+   0.6382000830000001,
+   0.6185747500000001,
+   0.6556826250000001,
+   0.6306175,
+   0.628765958,
+   0.6280140830000001
   ]
  },
+ "link": "single-link",
  "provenance": "timed"
 }

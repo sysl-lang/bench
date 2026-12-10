@@ -3,21 +3,21 @@
  "task": "nqueen",
  "lang": "sysl",
  "name": "sysl",
- "date": "2026-12-08T05:13:59-05:00",
+ "date": "2026-12-10T18:02:30-05:00",
  "machine": {
   "model": "Mac17,8",
   "os": "27.0.1 (26A434)"
  },
  "toolchain": {
-  "version": "sysl 0.18.1",
-  "binary": "/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1",
-  "binary_sha256": "7cb40ce043e11d26cc29887b441cd06fcb669aaad8a8107d9495c4c0b9f102a7"
+  "version": "sysl 0.19.0",
+  "binary": "/opt/homebrew/bin/sysl",
+  "binary_sha256": "50f75046006c03fb00d2fe5714c402981cc817abb0a5fcd725b80fb2b8d50c76"
  },
  "sources": {
-  "plb2/written/sysl/nqueen.sysl": "25a49f562f26810e23eecbbdee7ce0b92e9ede9863c8260c077eef3fa68c5834"
+  "plb2/written/sysl/nqueen.sysl": "e6407a15cc8f09187cfcda554d2a9aa8eccc85ed0b23355d7cd1bac76bc2185b"
  },
  "command": "scripts/saved.py time plb2 nqueen sysl --name sysl",
- "suite_command": "SYSL_DEV=/Users/ed/.claude/tmp/claude-501/s/675015239985/scratchpad/rel0181/stage1 SYSL_DEV_LIB=/Users/ed/dev/sysl-lang/sysl/library BENCH_PROGRAMS=nqueen BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pp2/plb2/scripts/time.zsh",
+ "suite_command": "BENCH_PROGRAMS=nqueen BENCH_LANGS=sysl /Users/ed/dev/sysl-lang/bench-pb2/plb2/scripts/time.zsh",
  "shape": {
   "runs": 10,
   "warmup": 1
@@ -25,25 +25,26 @@
  "result": {
   "unit": "s",
   "n": 10,
-  "median": 1.9159931250000002,
+  "median": 1.9041560415,
   "ci95_median": [
-   1.895408083,
-   1.9357387080000001
+   1.883099916,
+   1.9117244580000001
   ],
-  "mean": 1.9167669334000002,
-  "sd": 0.025740867974807766,
+  "mean": 1.8995277750000001,
+  "sd": 0.014879505062091276,
   "samples": [
-   1.890713667,
-   1.882561458,
-   1.9095080000000002,
-   1.895408083,
-   1.9224782500000002,
-   1.9357387080000001,
-   1.928488834,
-   1.936247167,
-   1.9660650830000002,
-   1.900460084
+   1.920425667,
+   1.9117244580000001,
+   1.908939417,
+   1.902956625,
+   1.882942292,
+   1.883099916,
+   1.905355458,
+   1.886338083,
+   1.880339959,
+   1.9131558750000002
   ]
  },
+ "link": "single-link",
  "provenance": "timed"
 }

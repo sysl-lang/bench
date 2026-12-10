@@ -732,6 +732,6 @@ private verify_cd(actual_collisions: usize, num_aircrafts: int) -> bool
     if num_aircrafts == 10 then return actual_collisions == 390
     if num_aircrafts == 2 then return actual_collisions == 42
 
-    print(f"No verification result for $num_aircrafts found")
-    print(f"Result is: $actual_collisions")
+    println(f"No verification result for $num_aircrafts found")
+    println(f"Result is: $actual_collisions")
     false
