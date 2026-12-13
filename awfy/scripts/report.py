@@ -149,13 +149,16 @@ def percentile(sorted_xs, p):
 
 def analyse(doc, subject=SUBJECT):
     rng = random.Random(SEED)
-    benches = [b for b in doc["runs"] if all(l in doc["runs"][b] for l in (subject, BASELINE))]
+    benches = [b for b in doc["runs"] if subject in doc["runs"][b]]
     rows, boot = [], {b: [] for b in benches}
     for b in benches:
         row = {"benchmark": b, "inner": doc["inner_iterations"].get(b)}
         invs = {}
+        compared = BASELINE in doc["runs"][b]
         for lang in doc["languages"]:
-            runs = doc["runs"][b].get(lang, [])
+            if lang not in doc["runs"][b]:
+                continue
+            runs = doc["runs"][b][lang]
             invs[lang] = [r["iterations_us"] for r in runs if r["iterations_us"]]
             xs = [t for inv in invs[lang] for t in inv]
             rss = [r["peak_rss_bytes"] for r in runs if r["peak_rss_bytes"]]
@@ -163,6 +166,10 @@ def analyse(doc, subject=SUBJECT):
                          "n": len(xs), "invocations": len(invs[lang]),
                          "peak_rss_mib": max(rss) / 2**20 if rss else None,
                          "mean_after_first": pooled_mean(invs[lang], True) if all(len(i) > 1 for i in invs[lang]) else None}
+        if not compared:
+            row["ratio"], row["ratio_ci"] = None, None
+            rows.append(row)
+            continue
         row["ratio"] = row[subject]["mean"] / row[BASELINE]["mean"]
         # Each invocation as (sum, count): a resample's pooled mean is the sum of sums over counts.
         sums = {lang: [(sum(inv), len(inv)) for inv in invs[lang]] for lang in (subject, BASELINE)}
@@ -175,13 +182,19 @@ def analyse(doc, subject=SUBJECT):
         s = sorted(boot[b])
         row["ratio_ci"] = [percentile(s, 0.025), percentile(s, 0.975)]
         rows.append(row)
-    g = geomean([r["ratio"] for r in rows])
-    gs = sorted(geomean([boot[b][i] for b in benches]) for i in range(BOOTSTRAP))
+    single = min((min(r[l]["invocations"] for l in (subject, BASELINE) if l in r) for r in rows), default=2) < 2
+    paired = [r for r in rows if r["ratio"] is not None]
+    if not paired:
+        # No baseline timed: the times stand alone, and every figure that needs the baseline is absent.
+        return {"rows": rows, "paired": paired, "geomean": None, "geomean_ci": None,
+                "geomean_after_first": None, "single_invocation": single, "complete": len(rows) == 14}
+    pb = [r["benchmark"] for r in paired]
+    g = geomean([r["ratio"] for r in paired])
+    gs = sorted(geomean([boot[b][i] for b in pb]) for i in range(BOOTSTRAP))
     after = None
-    if all(r[subject]["mean_after_first"] and r[BASELINE]["mean_after_first"] for r in rows):
-        after = geomean([r[subject]["mean_after_first"] / r[BASELINE]["mean_after_first"] for r in rows])
-    single = min(min(r[l]["invocations"] for l in (subject, BASELINE)) for r in rows) < 2
-    return {"rows": rows, "geomean": g, "geomean_ci": [percentile(gs, 0.025), percentile(gs, 0.975)],
+    if all(r[subject]["mean_after_first"] and r[BASELINE]["mean_after_first"] for r in paired):
+        after = geomean([r[subject]["mean_after_first"] / r[BASELINE]["mean_after_first"] for r in paired])
+    return {"rows": rows, "paired": paired, "geomean": g, "geomean_ci": [percentile(gs, 0.025), percentile(gs, 0.975)],
             "geomean_after_first": after, "single_invocation": single, "complete": len(rows) == 14}
 
 
@@ -208,7 +221,7 @@ def summary_lines(doc):
         ("sysl", t.get("sysl", "")),
         ("clang", "".join(t.get("clang", []))),
         ("sysl build", doc["builds"].get("sysl", {}).get("command", "")),
-        ("C++ build", doc["builds"].get("cpp", {}).get("command", "")),
+        *([("C++ build", doc["builds"]["cpp"].get("command", ""))] if "cpp" in doc["languages"] else []),
         *[(f"{LANG_NAMES.get(l, l)} build", f"{t.get(l, '')}: {doc['builds'].get(l, {}).get('command', '')}")
           for l in extra_langs(doc)],
         ("Upstream", f"{doc['upstream']['url']} at {doc['upstream']['commit']}"),
@@ -225,13 +238,15 @@ def extra_langs(doc):
 def extra_md(doc, extras):
     out = []
     for lang, e in extras.items():
+        if not e["paired"]:
+            continue
         n = LANG_NAMES.get(lang, lang)
         out += ["", f"## {n} and C++", "",
-                f"**{n} / C++, geometric mean over {len(e['rows'])} benchmarks: {e['geomean']:.3f}** "
+                f"**{n} / C++, geometric mean over {len(e['paired'])} benchmarks: {e['geomean']:.3f}** "
                 f"(95% bootstrap interval {ci_text(e, e['geomean_ci'])}). Below 1 is {n} faster.", "",
                 f"| benchmark | {n}, mean ± sd per iteration | {n} / C++ | 95% interval | peak RSS {n} |",
                 "|---|---:|---:|---:|---:|"]
-        for r in e["rows"]:
+        for r in e["paired"]:
             rss = f"{r[lang]['peak_rss_mib']:.1f} MiB" if r[lang]["peak_rss_mib"] else ""
             out.append(f"| {r['benchmark']} | {fmt_pm(r[lang])} | {r['ratio']:.3f} | {ci_text(e, r['ratio_ci'])} | {rss} |")
     return out
@@ -240,17 +255,29 @@ def extra_md(doc, extras):
 def extra_html(extras):
     out = ""
     for lang, e in extras.items():
+        if not e["paired"]:
+            continue
         n = html.escape(LANG_NAMES.get(lang, lang))
-        rows = "".join(f"<tr><td>{r['benchmark']}</td><td>{html.escape(fmt_pm(r[lang]))}</td><td>{r['ratio']:.3f}</td>"
-                       f"<td>{html.escape(ci_text(e, r['ratio_ci']))}</td></tr>" for r in e["rows"])
-        out += (f"<h2>{n} and C++</h2><p>{n} / C++, geometric mean over {len(e['rows'])} benchmarks: "
+        rows = "".join(f"<tr><td>{r['benchmark']}</td><td>{html.escape(fmt_pm(r[lang]))}</td><td>{ratio_text(r)}</td>"
+                       f"<td>{html.escape(ci_text(e, r['ratio_ci']))}</td></tr>" for r in e["paired"])
+        out += (f"<h2>{n} and C++</h2><p>{n} / C++, geometric mean over {len(e['paired'])} benchmarks: "
                 f"<strong>{e['geomean']:.3f}</strong>; 95% bootstrap interval {html.escape(ci_text(e, e['geomean_ci']))}. "
                 f"Below 1 is {n} faster.</p><div class=\"scroll\"><table><thead><tr><th>benchmark</th><th>{n}, mean ± sd</th>"
                 f"<th>{n} / C++</th><th>95% interval</th></tr></thead><tbody>{rows}</tbody></table></div>\n")
     return out
 
 
+def ratio_text(r):
+    return "—" if r["ratio"] is None else f"{r['ratio']:.3f}"
+
+
+def cell_text(r, lang):
+    return fmt_pm(r[lang]) if lang in r else "—"
+
+
 def ci_text(a, ci):
+    if ci is None:
+        return "—"
     return "n/a (one invocation)" if a["single_invocation"] else f"{ci[0]:.3f}–{ci[1]:.3f}"
 
 
@@ -261,21 +288,26 @@ def render_md(doc, a, extras):
     if a["single_invocation"]:
         out += ["**A smoke run (one invocation): no interval can be computed, and the numbers prove only "
                 "that the pipeline works. Not a result.**", ""]
-    out += [f"**sysl / C++, geometric mean over {len(a['rows'])} benchmarks: {a['geomean']:.3f}** "
-            f"(95% bootstrap interval {ci_text(a, a['geomean_ci'])}). Below 1 is sysl faster.", ""]
+    if a["geomean"] is None:
+        out += ["**No C++ timings in this run: the sysl times are below, and no ratio is computed.**", ""]
+    else:
+        out += [f"**sysl / C++, geometric mean over {len(a['paired'])} benchmarks: {a['geomean']:.3f}** "
+                f"(95% bootstrap interval {ci_text(a, a['geomean_ci'])}). Below 1 is sysl faster.", ""]
     if a["geomean_after_first"]:
         out += [f"Without each invocation's first iteration: {a['geomean_after_first']:.3f}.", ""]
     out += ["| benchmark | inner | sysl, mean ± sd per iteration | C++, mean ± sd per iteration | sysl / C++ | 95% interval | peak RSS sysl / C++ |",
             "|---|---:|---:|---:|---:|---:|---:|"]
     for r in a["rows"]:
         rss = (f"{r[SUBJECT]['peak_rss_mib']:.1f} / {r[BASELINE]['peak_rss_mib']:.1f} MiB"
-               if r[SUBJECT]["peak_rss_mib"] and r[BASELINE]["peak_rss_mib"] else "")
-        out.append(f"| {r['benchmark']} | {r['inner']} | {fmt_pm(r[SUBJECT])} | {fmt_pm(r[BASELINE])} | "
-                   f"{r['ratio']:.3f} | {ci_text(a, r['ratio_ci'])} | {rss} |")
+               if BASELINE in r and r[SUBJECT]["peak_rss_mib"] and r[BASELINE]["peak_rss_mib"] else "")
+        out.append(f"| {r['benchmark']} | {r['inner']} | {fmt_pm(r[SUBJECT])} | {cell_text(r, BASELINE)} | "
+                   f"{ratio_text(r)} | {ci_text(a, r['ratio_ci'])} | {rss} |")
     out += ["", "| | |", "|---|---|"]
     out += [f"| {k} | {v.replace('|', '/')} |" for k, v in summary_lines(doc)]
     for lang in doc["languages"]:
         b = doc["builds"].get(lang, {})
+        if not b:
+            continue
         out.append(f"| {LANG_NAMES.get(lang, lang)} binary, build time | {b.get('binary_bytes') or '?'} bytes, "
                    f"{b.get('seconds', float('nan')):.1f} s |")
     out += extra_md(doc, extras)
@@ -283,7 +315,7 @@ def render_md(doc, a, extras):
 
 
 def svg_chart(a):
-    rows = a["rows"]
+    rows = a["paired"]
     label_w, right, top, row_h, bar_h = 110, 70, 34, 28, 14
     plot_w = 560
     width = label_w + plot_w + right
@@ -384,13 +416,25 @@ def render_html(doc, a, extras):
     rows = []
     for r in a["rows"]:
         rows.append(f"<tr><td>{r['benchmark']}</td><td>{r['inner']}</td><td>{html.escape(fmt_pm(r[SUBJECT]))}</td>"
-                    f"<td>{html.escape(fmt_pm(r[BASELINE]))}</td><td>{r['ratio']:.3f}</td>"
+                    f"<td>{html.escape(cell_text(r, BASELINE))}</td><td>{ratio_text(r)}</td>"
                     f"<td>{html.escape(ci_text(a, r['ratio_ci']))}</td></tr>")
     details = "".join(f"<dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd>" for k, v in summary_lines(doc))
     warn = ('<p class="warn"><strong>Smoke run.</strong> One invocation: no interval can be computed, and the '
             'numbers prove only that the pipeline works. Not a result.</p>') if a["single_invocation"] else ""
     after = (f" Without each invocation's first iteration: {a['geomean_after_first']:.3f}."
              if a["geomean_after_first"] else "")
+    if a["geomean"] is None:
+        headline = ('<div class="headline"><div class="big">—</div><div class="sub">No C++ timings in this run: '
+                    'the sysl times are below, and no ratio is computed.</div></div>\n<h2>Times per iteration</h2>')
+    else:
+        headline = f"""<div class="headline"><div class="big">{a['geomean']:.3f}×</div>
+<div class="sub">sysl time / C++ time, geometric mean over {len(a['paired'])} benchmarks; 95% bootstrap interval
+{html.escape(ci_text(a, a['geomean_ci']))}. Below 1 is sysl faster.{after}</div></div>
+<h2>Ratio per benchmark</h2>
+<figure>{svg_chart(a)}
+<figcaption>Bar: mean iteration time of sysl over C++. Whisker: 95% bootstrap interval. Solid line: parity;
+dashed: the geometric mean. Hover a row for its times.</figcaption></figure>
+<h2>Times per iteration</h2>"""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -400,14 +444,7 @@ def render_html(doc, a, extras):
 <p class="lede">The fourteen benchmarks of Marr, Daloze and Mössenböck's cross-language suite (DLS 2016),
 sysl against upstream's own C++ port. Generated from the raw JSON by <code>scripts/report.py</code>.</p>
 {warn}
-<div class="headline"><div class="big">{a['geomean']:.3f}×</div>
-<div class="sub">sysl time / C++ time, geometric mean over {len(a['rows'])} benchmarks; 95% bootstrap interval
-{html.escape(ci_text(a, a['geomean_ci']))}. Below 1 is sysl faster.{after}</div></div>
-<h2>Ratio per benchmark</h2>
-<figure>{svg_chart(a)}
-<figcaption>Bar: mean iteration time of sysl over C++. Whisker: 95% bootstrap interval. Solid line: parity;
-dashed: the geometric mean. Hover a row for its times.</figcaption></figure>
-<h2>Times per iteration</h2>
+{headline}
 <div class="scroll"><table><thead><tr><th>benchmark</th><th>inner</th><th>sysl, mean ± sd</th><th>C++, mean ± sd</th>
 <th>sysl / C++</th><th>95% interval</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 {extra_html(extras)}<h2>How it was measured</h2>
@@ -432,7 +469,10 @@ def main():
         with open(sys.argv[4], "w") as f:
             f.write(render_html(doc, a, extras))
         for lang, e in {SUBJECT: a, **extras}.items():
-            print(f"geomean {LANG_NAMES.get(lang, lang)}/C++ {e['geomean']:.3f}  95% {ci_text(e, e['geomean_ci'])}  ({len(e['rows'])} benchmarks)")
+            if e["geomean"] is None:
+                print(f"geomean {LANG_NAMES.get(lang, lang)}/C++ —  (no C++ timings; {len(e['rows'])} benchmarks timed)")
+                continue
+            print(f"geomean {LANG_NAMES.get(lang, lang)}/C++ {e['geomean']:.3f}  95% {ci_text(e, e['geomean_ci'])}  ({len(e['paired'])} benchmarks)")
     else:
         sys.exit(__doc__)
 
