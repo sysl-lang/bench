@@ -7,5 +7,5 @@ package {
 }
 
 dependencies {
-  gmp { git = "github.com/sysl-lang/gmp", version = "0.1.0" }
+  gmp { git = "github.com/sysl-lang/gmp", version = "0.2.2" }
 }
