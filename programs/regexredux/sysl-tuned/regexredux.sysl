@@ -15,7 +15,7 @@ opaque struct MatchData
 opaque struct MatchContext
 opaque struct JitStack
 
-extern "pcre2_compile_8" pcre_compile(pattern: *u8, length: usize, options: u32, errorcode: *i32, erroroffset: *usize, ccontext: *u8) -> *Code
+extern "pcre2_compile_8" pcre_compile(pattern: *const u8, length: usize, options: u32, errorcode: *i32, erroroffset: *usize, ccontext: *u8) -> *Code
 extern "pcre2_jit_compile_8" jit_compile(code: *Code, options: u32) -> i32
 extern "pcre2_code_free_8" code_free(code: *Code)
 extern "pcre2_match_context_create_8" match_context_create(gcontext: *u8) -> *MatchContext
@@ -23,7 +23,7 @@ extern "pcre2_jit_stack_create_8" jit_stack_create(startsize: usize, maxsize: us
 extern "pcre2_jit_stack_assign_8" jit_stack_assign(mcontext: *MatchContext, callback: *u8, data: *JitStack)
 extern "pcre2_match_data_create_8" match_data_create(ovecsize: u32, gcontext: *u8) -> *MatchData
 extern "pcre2_get_ovector_pointer_8" ovector(md: *MatchData) -> *usize
-extern "pcre2_jit_match_8" jit_match(code: *Code, subject: *u8, length: usize, startoffset: usize, options: u32, md: *MatchData, mcontext: *MatchContext) -> i32
+extern "pcre2_jit_match_8" jit_match(code: *Code, subject: *const u8, length: usize, startoffset: usize, options: u32, md: *MatchData, mcontext: *MatchContext) -> i32
 
 // PCRE2_JIT_COMPLETE
 const jit_complete: u32 = 1
@@ -101,7 +101,7 @@ main()
     replace(m, ">.*\n|\n", "", data.view(), seq)
 
     for v in variants
-        print(v, count(m, v, seq.view()))
+        println(v, count(m, v, seq.view()))
 
     var pre: Buf[u8] = buf()
 
@@ -113,7 +113,7 @@ main()
         replace(m, pattern, with, pre.view(), post)
         pre = post
 
-    print("")
-    print(data.len())
-    print(seq.len())
-    print(pre.len())
+    println("")
+    println(data.len())
+    println(seq.len())
+    println(pre.len())

@@ -42,7 +42,7 @@ main(args: []string)
         i += 1
 
         if i % 10 == 0
-            print(s"${line.finish()}\t:$i")
+            println(s"${line.finish()}\t:$i")
             line = str_builder()
 
         acc.sub_mul(den, long(d))
@@ -52,4 +52,4 @@ main(args: []string)
 
     if i % 10 != 0
         for _ in i % 10..<10 do line.push(" ")
-        print(s"${line.finish()}\t:$i")
+        println(s"${line.finish()}\t:$i")

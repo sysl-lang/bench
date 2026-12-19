@@ -23,7 +23,7 @@ const block_lines: usize = 1024
 
 // The sequence followed by its own first line, so every line is one slice of it.
 //
-// Tuned: the lines are copied into one block and written with one `putbytes`, where `print` is a
+// Tuned: the lines are copied into one block and written with one `putbytes`, where `println` is a
 // call and a newline per line.
 repeat_fasta(header: string, seq: string, n: usize)
     val wrapped = (seq + seq[0..<line_len]).bytes
@@ -31,7 +31,7 @@ repeat_fasta(header: string, seq: string, n: usize)
     var from: usize = 0
     var left = n
 
-    print(header)
+    println(header)
 
     while left > 0
         var at: usize = 0
@@ -72,7 +72,7 @@ random_fasta[const W: usize](header: string, symbols: string, probabilities: []c
     val below: <W>real = thresholds.load(0)
     val one: <W>u64 = 1
 
-    print(header)
+    println(header)
 
     while left > 0
         var at: usize = 0

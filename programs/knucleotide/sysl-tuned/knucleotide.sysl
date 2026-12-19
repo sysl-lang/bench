@@ -18,14 +18,13 @@ end Entry
 
 // A k-mer's 2k-bit code as a map key.
 //
-// Tuned: a key type of the program's own whose hash is one multiply by the 64-bit golden ratio,
-// Rust's k-mer hasher, where the library's integer hash mixes expensively and spreads dense keys
-// badly (FINDINGS 3).
+// Tuned: a key type of the program's own whose hash is the packed code itself; Map mixes the hash
+// (from sysl 0.22.0), so dense keys spread without a multiply here.
 struct Kmer derives Eq
     code: u64
 
 impl Hash for Kmer
-    hash(self) -> u64 = self.code *% 0x9E3779B97F4A7C15
+    hash(self) -> u64 = self.code
 
 // A base's code, in A C G T order, whatever its case.
 code_of(base: u8) -> u8
@@ -114,9 +113,9 @@ print_frequencies(seq: []const u8, k: usize)
     sort_by(entries.view_mut(), (a, b) -> a.count > b.count || a.count == b.count && name_of(a.key, k) < name_of(b.key, k))
 
     for e in entries.view()
-        print(f"${name_of(e.key, k)} ${100.0 * real(e.count) / real(total)}%.3f")
+        println(f"${name_of(e.key, k)} ${100.0 * real(e.count) / real(total)}%.3f")
 
-    print("")
+    println("")
 
 print_count(seq: []const u8, pattern: string)
     var key: u64 = 0
@@ -124,7 +123,7 @@ print_count(seq: []const u8, pattern: string)
     for b in pattern.bytes
         key = key << 2 | u64(code_of(b))
 
-    print(f"${count_kmers(seq, pattern.len).get_or(Kmer(key), 0)}\t$pattern")
+    println(f"${count_kmers(seq, pattern.len).get_or(Kmer(key), 0)}\t$pattern")
 
 main()
     val seq = read_sequence()

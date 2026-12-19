@@ -91,8 +91,8 @@ main(args: []string)
     ]
 
     offset_momentum(bodies)
-    print(f"${energy(bodies)}%.9f")
+    println(f"${energy(bodies)}%.9f")
 
     for _ in 0..<n do advance(bodies, 0.01)
 
-    print(f"${energy(bodies)}%.9f")
+    println(f"${energy(bodies)}%.9f")

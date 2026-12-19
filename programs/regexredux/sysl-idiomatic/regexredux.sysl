@@ -31,14 +31,14 @@ main()
     val seq = regex(">[^\n]*\n|\n").unwrap().replace_all(text, "")
 
     for v in variants
-        print(v, regex(v).unwrap().find_all(seq).len())
+        println(v, regex(v).unwrap().find_all(seq).len())
 
     var out = seq
 
     for (pattern, with) in substitutions
         out = regex(pattern).unwrap().replace_all(out, with)
 
-    print("")
-    print(text.len)
-    print(seq.len)
-    print(out.len)
+    println("")
+    println(text.len)
+    println(seq.len)
+    println(out.len)

@@ -39,4 +39,4 @@ main(args: []string)
         vbv += u[i] * v[i]
         vv += v[i] * v[i]
 
-    print(f"${(vbv / vv).sqrt()}%.9f")
+    println(f"${(vbv / vv).sqrt()}%.9f")

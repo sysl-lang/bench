@@ -39,7 +39,7 @@ main(args: []string)
 
     val stretch = make(max_depth + 1)
 
-    print(f"stretch tree of depth ${max_depth + 1}\t check: ${check(stretch)}")
+    println(f"stretch tree of depth ${max_depth + 1}\t check: ${check(stretch)}")
     delete(stretch)
 
     val long_lived = make(max_depth)
@@ -54,6 +54,6 @@ main(args: []string)
             total += check(tree)
             delete(tree)
 
-        print(f"$iterations\t trees of depth $depth\t check: $total")
+        println(f"$iterations\t trees of depth $depth\t check: $total")
 
-    print(f"long lived tree of depth $max_depth\t check: ${check(long_lived)}")
+    println(f"long lived tree of depth $max_depth\t check: ${check(long_lived)}")

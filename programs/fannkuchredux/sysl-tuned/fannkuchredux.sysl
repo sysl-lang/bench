@@ -84,5 +84,5 @@ main(args: []string)
     val n = usize(parse_int(args[1]).unwrap())
     val (checksum, max_flips) = fannkuch(n)
 
-    print(checksum)
-    print(f"Pfannkuchen($n) = $max_flips")
+    println(checksum)
+    println(f"Pfannkuchen($n) = $max_flips")

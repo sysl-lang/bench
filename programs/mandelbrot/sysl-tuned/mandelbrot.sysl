@@ -32,8 +32,8 @@ main(args: []string)
     val n = usize(parse_int(args[1]).unwrap())
     var row: []u8 = [0; (n + 7) / 8]
 
-    print("P4")
-    print(n, n)
+    println("P4")
+    println(n, n)
 
     for y in 0..<n
         val ci = 2.0 * real(y) / real(n) - 1.0

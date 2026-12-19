@@ -71,9 +71,9 @@ print_frequencies(seq: []const u8, k: usize)
     sort_by(entries.view_mut(), (a, b) -> a.count > b.count || a.count == b.count && name_of(a.key, k) < name_of(b.key, k))
 
     for e in entries.view()
-        print(f"${name_of(e.key, k)} ${100.0 * real(e.count) / real(total)}%.3f")
+        println(f"${name_of(e.key, k)} ${100.0 * real(e.count) / real(total)}%.3f")
 
-    print("")
+    println("")
 
 print_count(seq: []const u8, pattern: string)
     var key: u64 = 0
@@ -81,7 +81,7 @@ print_count(seq: []const u8, pattern: string)
     for b in pattern.bytes
         key = key << 2 | u64(code_of(b))
 
-    print(f"${count_kmers(seq, pattern.len).get_or(key, 0)}\t$pattern")
+    println(f"${count_kmers(seq, pattern.len).get_or(key, 0)}\t$pattern")
 
 main()
     val seq = read_sequence()

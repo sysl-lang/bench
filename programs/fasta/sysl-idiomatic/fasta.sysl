@@ -33,12 +33,12 @@ repeat_fasta(header: string, seq: string, n: usize)
     var at: usize = 0
     var left = n
 
-    print(header)
+    println(header)
 
     while left > 0
         val width = min(line_len, left)
 
-        print(wrapped[at..<at + width])
+        println(wrapped[at..<at + width])
         at = (at + width) % seq.len
         left -= width
 
@@ -56,7 +56,7 @@ random_fasta(header: string, symbols: string, probabilities: []const real, n: us
 
     val below = cumul[0..<cumul.len - 1]
 
-    print(header)
+    println(header)
 
     while left > 0
         val width = min(line_len, left)
